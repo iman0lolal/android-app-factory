@@ -60,7 +60,7 @@ Se define el contrato de entrada/salida, las herramientas permitidas y el format
 - Crear configuración independiente por app.
 - Añadir pruebas básicas.
 
-**Aceptación local:** cumplida: `testDebugUnitTest assembleDebug` terminó correctamente con versiones fijadas. CI queda pendiente de un remoto Git autorizado.
+**Aceptación local:** cumplida: `testDebugUnitTest assembleDebug` terminó correctamente con versiones fijadas. El workflow de CI está preparado para ejecución manual y verifica Python, los esquemas de Researcher y el build Android. No se ejecutará hasta fijar un límite de gasto estricto en GitHub Actions.
 
 ### 6. Preparación de monetización (sin pagos reales)
 

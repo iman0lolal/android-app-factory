@@ -13,6 +13,7 @@ Fábrica personal para investigar, diseñar, construir, probar y preparar la pub
 - [x] Primer agente didáctico: `Researcher`, ejecutado mediante sesión Codex de ChatGPT.
 - [x] Plantilla Android Kotlin + Jetpack Compose.
 - [x] Prueba unitaria y APK debug compilados localmente.
+- [ ] CI remoto preparado para ejecución manual; pendiente fijar el límite de gasto antes de ejecutarlo.
 - [ ] Integración de suscripciones con RevenueCat en sandbox.
 - [ ] Preparación de publicación en Google Play.
 
