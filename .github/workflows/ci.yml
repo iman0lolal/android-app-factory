@@ -46,4 +46,4 @@ jobs:
 
       - name: Test and build Android template
         working-directory: apps/ci-smoke
-        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+        run: bash ./gradlew --no-daemon testDebugUnitTest assembleDebug
