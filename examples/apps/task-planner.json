@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "project_name": "task-planner",
+  "display_name": "Task Planner",
+  "android": {
+    "application_id": "com.example.taskplanner",
+    "min_sdk": 23,
+    "compile_sdk": 36
+  }
+}

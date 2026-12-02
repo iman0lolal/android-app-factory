@@ -10,6 +10,7 @@ Fábrica personal para investigar, diseñar, construir, probar y preparar la pub
 - [x] Auditoría del entorno Windows: JDK 21, Android Studio, SDK y ADB comprobados.
 - [x] Repositorio Git local inicializado en `main`, commit inicial y remoto privado enlazado.
 - [x] Base del orquestador Python: configuración, CLI `doctor` y `config-check`.
+- [x] Generador local desde la plantilla Compose.
 - [x] Primer agente didáctico: `Researcher`, ejecutado mediante sesión Codex de ChatGPT.
 - [x] Plantilla Android Kotlin + Jetpack Compose.
 - [x] Prueba unitaria y APK debug compilados localmente.
@@ -39,14 +40,26 @@ Fábrica personal para investigar, diseñar, construir, probar y preparar la pub
 
 La primera versión evitará introducir un framework multiagente complejo. Empezaremos con un agente Python pequeño, herramientas explícitas, entradas/salidas estructuradas y trazas legibles. Después podremos añadir coordinación multiagente si aporta valor.
 
-## Stack previsto (pendiente de validar en el PC)
+## Comandos locales
+
+Desde la carpeta del repositorio, PowerShell:
+
+```powershell
+python -m factory doctor
+python -m factory config-check factory.json
+python -m factory generate --config examples/apps/task-planner.json
+```
+
+`generate` crea `apps/<project_name>` desde `templates/android-compose`. Se niega a sobrescribir una carpeta o escribir fuera del repositorio, y excluye cachés y registros locales. La app generada puede compilarse con `apps/<project_name>/gradlew.bat testDebugUnitTest assembleDebug`.
+
+## Stack validado para la Fase 1
 
 | Área | Elección inicial | Cuándo incorporarla |
 |---|---|---|
-| Agente/orquestador | Python | Fase inicial |
+| Agente/orquestador | Python estándar y Codex CLI con sesión ChatGPT | Fase inicial |
 | Datos locales | JSON al principio; SQLite cuando haga falta | Fase inicial |
-| Android | Kotlin + Jetpack Compose | Tras validar JDK y Android SDK |
-| Construcción | Gradle + Android Gradle Plugin | Con la plantilla Android |
+| Android | Kotlin + Jetpack Compose | Plantilla y app generada compiladas localmente |
+| Construcción | Gradle 8.13 + Android Gradle Plugin 8.13.2 | Versiones fijadas y build local verificado |
 | Suscripciones | Google Play Billing + RevenueCat | Cuando exista una app piloto |
 | Analítica/errores | Firebase Analytics + Crashlytics | Cuando haya un producto que medir |
 | CI | GitHub Actions | Tras conseguir builds reproducibles |

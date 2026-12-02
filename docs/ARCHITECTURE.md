@@ -8,7 +8,7 @@ Idea
   v
 Researcher Agent
   |-- instrucciones
-  |-- modelo (proveedor por decidir)
+  |-- modelo (Codex con sesión ChatGPT)
   |-- herramientas explícitas
   |-- estado/trazas
   v
@@ -39,16 +39,16 @@ Preparación de release (requiere aprobación)
 - **Apps:** manifiestos y recursos propios de cada producto.
 - **Integraciones:** RevenueCat, Firebase y Google Play, aisladas detrás de interfaces/configuración.
 
-## Primer agente: Researcher
+## Researcher
 
 No será simplemente un prompt que devuelve texto. Para aprender el concepto de agente, tendrá:
 
 1. Una meta concreta: evaluar una idea de aplicación.
 2. Instrucciones y límites.
-3. Herramientas explícitas (inicialmente búsqueda/investigación solo cuando se configure un proveedor).
+3. Herramienta explícita de búsqueda web, de solo lectura.
 4. Un esquema de salida validable.
 5. Trazas de pasos y herramientas.
-6. Criterio de parada y revisión humana.
+6. Criterio de parada, validación local y revisión humana.
 
 No debe inventar tamaño de mercado, descargas, ingresos ni datos de competidores. Cada afirmación externa deberá tener fuente y fecha cuando se habilite la investigación web.
 
@@ -63,3 +63,7 @@ No debe inventar tamaño de mercado, descargas, ingresos ni datos de competidore
 ## Entrega inicial de Researcher
 
 La especificación detallada y sus ejemplos viven en `agents/researcher/README.md`. El primer entregable define contratos JSON de entrada y salida y un validador local de biblioteca estándar. Incluye `agents/researcher/run.py`, que invoca Codex CLI con la sesión ChatGPT existente y búsqueda web. No usa claves ni API facturada por separado; consume el cupo incluido en el plan. La ejecución es temporal, de solo lectura y valida la respuesta antes de guardarla.
+
+## Generador de proyectos
+
+`factory generate` valida un manifiesto JSON, copia la plantilla Compose, adapta nombre visible, identificador Android y paquete Kotlin, y guarda el resultado dentro del repositorio. La salida debe ser una carpeta nueva: nunca sobrescribe un proyecto existente y no copia cachés ni registros locales. La configuración de muestra es `examples/apps/task-planner.json`.

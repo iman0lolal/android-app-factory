@@ -40,7 +40,8 @@ jobs:
           python -m factory config-check factory.json
           python agents/researcher/validate.py input examples/researcher/idea-input.json
           python agents/researcher/validate.py report examples/researcher/research-report.json
+          python -m factory generate --config examples/apps/task-planner.json --output apps/ci-smoke
 
       - name: Test and build Android template
-        working-directory: templates/android-compose
+        working-directory: apps/ci-smoke
         run: ./gradlew --no-daemon testDebugUnitTest assembleDebug

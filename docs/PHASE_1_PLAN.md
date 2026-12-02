@@ -4,7 +4,7 @@
 
 **Duración orientativa:** 3–5 sesiones de trabajo, dependiendo del estado real del PC. No es una promesa de calendario.
 
-**Estado a 2026-12-02:** auditoría, base Python, Researcher y plantilla Android Compose completados; `main` está en el remoto GitHub privado. El workflow remoto es manual y limita sus acciones a revisiones por SHA. El presupuesto personal de Actions muestra 0,00 USD y “Usage blocked”; no se ha ejecutado ningún job ni realizado pagos.
+**Estado a 2026-12-02:** auditoría, base Python, Researcher, generador local y plantilla Android Compose completados; `main` está en el remoto GitHub privado. El workflow remoto es manual y limita sus acciones a acciones oficiales fijadas por SHA. El presupuesto personal de Actions muestra 0,00 USD y “Usage blocked”; no se ha ejecutado ningún job ni realizado pagos.
 
 ## Alcance
 
@@ -34,8 +34,9 @@
 - Añadir configuración de proyecto validada.
 - Mantener la primera versión con biblioteca estándar siempre que sea razonable.
 - Añadir tests básicos.
+- Implementar generación local desde una configuración validada, sin sobrescribir destinos existentes ni permitir rutas fuera del repositorio.
 
-**Aceptación:** la CLI arranca, `doctor` informa de dependencias y los tests pasan.
+**Aceptación:** cumplida localmente: la CLI ofrece `doctor`, `config-check` y `generate`; el generador personaliza una app Compose y los tests pasan.
 
 ### 4. Primer agente: Researcher (diseño, no autonomía ilimitada)
 
@@ -60,7 +61,7 @@ Se define el contrato de entrada/salida, las herramientas permitidas y el format
 - Crear configuración independiente por app.
 - Añadir pruebas básicas.
 
-**Aceptación local:** cumplida: `testDebugUnitTest assembleDebug` terminó correctamente con versiones fijadas. El workflow manual verifica Python, los esquemas de Researcher y el build Android. La ejecución remota queda bloqueada por el presupuesto de 0,00 USD (“Usage blocked”), así que aún no se ha verificado un runner remoto.
+**Aceptación local:** cumplida: `testDebugUnitTest assembleDebug` terminó correctamente con versiones fijadas. El workflow manual verifica Python, los esquemas de Researcher y el build de la app generada. La ejecución remota queda bloqueada por el presupuesto de 0,00 USD (“Usage blocked”), así que aún no se ha verificado un runner remoto.
 
 ### 6. Preparación de monetización (sin pagos reales)
 

@@ -18,10 +18,12 @@ class ProjectConfigTests(unittest.TestCase):
         config = load_config(self.write_config({
             "schema_version": "1.0",
             "project_name": "android-app-factory",
+            "display_name": "Android App Factory",
             "android": {"application_id": "com.example.androidappfactory", "min_sdk": 23, "compile_sdk": 36},
         }))
         self.assertEqual(config.android.compile_sdk, 36)
         self.assertEqual(config.android.min_sdk, 23)
+        self.assertEqual(config.display_name, "Android App Factory")
 
     def test_rejects_unknown_fields(self) -> None:
         value = {"schema_version": "1.0", "project_name": "factory-app", "android": {"application_id": "com.example.app", "min_sdk": 23, "compile_sdk": 36}, "token": "never"}
