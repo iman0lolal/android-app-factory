@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Researcher idea input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "idea"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "idea": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description", "target_market", "intended_users"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 20 },
+        "target_market": { "type": "string", "minLength": 1 },
+        "intended_users": { "type": "string", "minLength": 1 },
+        "constraints": { "type": "array", "items": { "type": "string" } },
+        "user_provided_facts": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

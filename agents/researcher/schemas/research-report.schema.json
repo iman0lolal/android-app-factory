@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Researcher report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "idea_summary", "problem", "value_proposition", "alternatives", "monetization_hypotheses", "risks", "experiments", "recommendation", "sources", "limitations", "trace"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "idea_summary": { "type": "string", "minLength": 1 },
+    "problem": {
+      "type": "object", "additionalProperties": false, "required": ["statement", "intended_users"],
+      "properties": { "statement": { "type": "string", "minLength": 1 }, "intended_users": { "type": "string", "minLength": 1 } }
+    },
+    "value_proposition": { "type": "string", "minLength": 1 },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "comparison", "notes", "evidence_refs"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "comparison": { "type": "string", "enum": ["direct", "indirect", "substitute", "unknown"] },
+          "notes": { "type": "string", "minLength": 1 },
+          "evidence_refs": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "monetization_hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["hypothesis", "rationale", "evidence_refs"],
+        "properties": {
+          "hypothesis": { "type": "string", "minLength": 1 },
+          "rationale": { "type": "string", "minLength": 1 },
+          "evidence_refs": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["category", "description", "mitigation"],
+        "properties": {
+          "category": { "type": "string", "enum": ["privacy", "policy", "technical", "market", "other"] },
+          "description": { "type": "string", "minLength": 1 },
+          "mitigation": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "experiments": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["hypothesis", "method", "success_signal"],
+        "properties": {
+          "hypothesis": { "type": "string", "minLength": 1 },
+          "method": { "type": "string", "minLength": 1 },
+          "success_signal": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "recommendation": {
+      "type": "object", "additionalProperties": false, "required": ["decision", "rationale", "confidence"],
+      "properties": {
+        "decision": { "type": "string", "enum": ["validate_more", "proceed_to_spec", "revise", "stop"] },
+        "rationale": { "type": "string", "minLength": 1 },
+        "confidence": { "type": "string", "enum": ["low", "medium", "high"] }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "title", "url", "publisher", "accessed_on"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "url": { "type": "string" },
+          "publisher": { "type": "string", "minLength": 1 },
+          "accessed_on": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "limitations": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "trace": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["step", "result"],
+        "properties": { "step": { "type": "string", "minLength": 1 }, "result": { "type": "string", "minLength": 1 } }
+      }
+    }
+  }
+}

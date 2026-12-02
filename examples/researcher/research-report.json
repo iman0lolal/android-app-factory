@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "idea_summary": "Planificación semanal de comidas para hogares pequeños, con reutilización de ingredientes.",
+  "problem": {
+    "statement": "Hipótesis por validar: planificar comidas variadas y coordinar ingredientes requiere esfuerzo semanal.",
+    "intended_users": "Personas que organizan comidas de un hogar pequeño en España"
+  },
+  "value_proposition": "Hipótesis: reducir el tiempo dedicado a planificar y ayudar a aprovechar ingredientes ya comprados.",
+  "alternatives": [],
+  "monetization_hypotheses": [
+    {
+      "hypothesis": "Una capa premium podría ofrecer planificación avanzada como suscripción.",
+      "rationale": "La frecuencia semanal podría justificar funciones recurrentes; disposición a pagar no comprobada.",
+      "evidence_refs": []
+    }
+  ],
+  "risks": [
+    {
+      "category": "market",
+      "description": "La necesidad y la disposición a pagar aún no se han medido.",
+      "mitigation": "Entrevistar a usuarios potenciales y probar un prototipo antes de construir funciones premium."
+    },
+    {
+      "category": "privacy",
+      "description": "Las preferencias alimentarias pueden revelar información personal si se almacenan asociadas a una cuenta.",
+      "mitigation": "Empezar sin cuentas y minimizar los datos guardados."
+    }
+  ],
+  "experiments": [
+    {
+      "hypothesis": "El público objetivo considera costoso planificar las comidas cada semana.",
+      "method": "Entrevistar a personas del público objetivo sobre su proceso actual y probar un prototipo en papel.",
+      "success_signal": "Las personas describen un problema recurrente y pueden completar la planificación con el prototipo."
+    }
+  ],
+  "recommendation": {
+    "decision": "validate_more",
+    "rationale": "Este ejemplo no contiene investigación externa ni evidencia de mercado; primero debe validarse el problema.",
+    "confidence": "low"
+  },
+  "sources": [],
+  "limitations": ["Ejemplo didáctico; no es investigación de mercado.", "Las afirmaciones de valor y monetización son hipótesis sin validar."],
+  "trace": [
+    { "step": "Revisar la entrada", "result": "Idea y público definidos por el usuario." },
+    { "step": "Preparar el informe", "result": "Sin herramientas ni fuentes externas en este ejemplo." }
+  ]
+}

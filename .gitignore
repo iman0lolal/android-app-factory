@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Android credentials / service configuration
+*.jks
+*.keystore
+google-services.json
+service-account*.json
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local reports and generated artifacts
+environment-report.txt
+environment-report.json
+dist/
+
+# Local environment audit output
+environment-audit.txt
+deep-audit.txt
+
+# Locally generated Researcher reports
+researcher-reports/
+
+# Local command output
+*.log

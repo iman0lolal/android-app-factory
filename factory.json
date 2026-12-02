@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "project_name": "android-app-factory",
+  "android": {
+    "application_id": "com.example.androidappfactory",
+    "min_sdk": 23,
+    "compile_sdk": 36
+  }
+}

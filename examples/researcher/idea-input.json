@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "idea": {
+    "name": "Planificador de comidas sencillo",
+    "description": "Una aplicación Android que ayuda a hogares pequeños a planificar comidas semanales y reutilizar ingredientes.",
+    "target_market": "España",
+    "intended_users": "Personas que organizan las comidas de un hogar de una a tres personas",
+    "constraints": ["Primera versión sin cuentas de usuario", "No almacenar datos de salud"],
+    "user_provided_facts": ["La idea debe poder validarse con un prototipo pequeño"]
+  }
+}
