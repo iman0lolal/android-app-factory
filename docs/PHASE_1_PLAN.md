@@ -4,7 +4,7 @@
 
 **Duración orientativa:** 3–5 sesiones de trabajo, dependiendo del estado real del PC. No es una promesa de calendario.
 
-**Estado a 2026-12-02:** auditoría, base Python, Researcher y plantilla Android Compose completados localmente. La conexión GitHub y cualquier publicación siguen pendientes de decisión explícita. No se ha configurado facturación API ni se han realizado pagos.
+**Estado a 2026-12-02:** auditoría, base Python, Researcher y plantilla Android Compose completados; `main` está en el remoto GitHub privado. El workflow remoto es manual y limita sus acciones a revisiones por SHA. El presupuesto personal de Actions muestra 0,00 USD y “Usage blocked”; no se ha ejecutado ningún job ni realizado pagos.
 
 ## Alcance
 
@@ -60,7 +60,7 @@ Se define el contrato de entrada/salida, las herramientas permitidas y el format
 - Crear configuración independiente por app.
 - Añadir pruebas básicas.
 
-**Aceptación local:** cumplida: `testDebugUnitTest assembleDebug` terminó correctamente con versiones fijadas. El workflow de CI está preparado para ejecución manual y verifica Python, los esquemas de Researcher y el build Android. No se ejecutará hasta fijar un límite de gasto estricto en GitHub Actions.
+**Aceptación local:** cumplida: `testDebugUnitTest assembleDebug` terminó correctamente con versiones fijadas. El workflow manual verifica Python, los esquemas de Researcher y el build Android. La ejecución remota queda bloqueada por el presupuesto de 0,00 USD (“Usage blocked”), así que aún no se ha verificado un runner remoto.
 
 ### 6. Preparación de monetización (sin pagos reales)
 

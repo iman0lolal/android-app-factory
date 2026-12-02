@@ -8,12 +8,13 @@ Fábrica personal para investigar, diseñar, construir, probar y preparar la pub
 
 - [x] Definición inicial del proyecto y arquitectura.
 - [x] Auditoría del entorno Windows: JDK 21, Android Studio, SDK y ADB comprobados.
-- [x] Repositorio Git local inicializado en `main` (sin commit ni remoto aún).
+- [x] Repositorio Git local inicializado en `main`, commit inicial y remoto privado enlazado.
 - [x] Base del orquestador Python: configuración, CLI `doctor` y `config-check`.
 - [x] Primer agente didáctico: `Researcher`, ejecutado mediante sesión Codex de ChatGPT.
 - [x] Plantilla Android Kotlin + Jetpack Compose.
 - [x] Prueba unitaria y APK debug compilados localmente.
-- [ ] CI remoto preparado para ejecución manual; pendiente fijar el límite de gasto antes de ejecutarlo.
+- [x] CI remoto preparado con ejecución manual y acciones fijadas por SHA.
+- [ ] Ejecución remota de CI: el límite de Actions está en 0,00 USD y GitHub muestra “Usage blocked”; no se ha lanzado ningún job.
 - [ ] Integración de suscripciones con RevenueCat en sandbox.
 - [ ] Preparación de publicación en Google Play.
 
