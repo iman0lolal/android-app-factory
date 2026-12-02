@@ -15,7 +15,7 @@ Fábrica personal para investigar, diseñar, construir, probar y preparar la pub
 - [x] Plantilla Android Kotlin + Jetpack Compose.
 - [x] Prueba unitaria y APK debug compilados localmente.
 - [x] CI remoto en push y pull request, con runner público gratuito y acciones fijadas por SHA.
-- [ ] Verificación de CI remoto (primer build automático al subir este cambio).
+- [x] CI remoto verificado en GitHub Actions con build Android y pruebas aprobados.
 - [ ] Integración de suscripciones con RevenueCat en sandbox.
 - [ ] Preparación de publicación en Google Play.
 

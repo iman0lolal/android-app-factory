@@ -44,6 +44,6 @@ jobs:
           python agents/researcher/validate.py report examples/researcher/research-report.json
           python -m factory generate --config examples/apps/task-planner.json --output apps/ci-smoke
 
-      - name: Test and build Android template
+      - name: Test and build generated Android app
         working-directory: apps/ci-smoke
         run: bash ./gradlew --no-daemon testDebugUnitTest assembleDebug
