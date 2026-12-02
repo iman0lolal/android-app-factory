@@ -8,14 +8,18 @@ Fábrica personal para investigar, diseñar, construir, probar y preparar la pub
 
 - [x] Definición inicial del proyecto y arquitectura.
 - [x] Auditoría del entorno Windows: JDK 21, Android Studio, SDK y ADB comprobados.
-- [x] Repositorio Git local inicializado en `main`, commit inicial y remoto privado enlazado.
+- [x] Repositorio Git inicializado en `main` y sincronizado con el remoto público `iman0lolal/android-app-factory`.
 - [x] Base del orquestador Python: configuración, CLI `doctor` y `config-check`.
 - [x] Generador local desde la plantilla Compose.
 - [x] Primer agente didáctico: `Researcher`, ejecutado mediante sesión Codex de ChatGPT.
 - [x] Plantilla Android Kotlin + Jetpack Compose.
 - [x] Prueba unitaria y APK debug compilados localmente.
+- [x] Piloto elegido: planificador semanal de comidas para hogares pequeños.
+- [x] Prototipo local Compose con plan semanal, ingredientes sumados y lista guardada en el dispositivo.
 - [x] CI remoto en push y pull request, con runner público gratuito y acciones fijadas por SHA.
 - [x] CI remoto verificado en GitHub Actions con build Android y pruebas aprobados.
+- [x] Propuesta de contrato Premium documentada sin SDK ni pagos.
+- [ ] Validar el prototipo con usuarios antes de decidir si existe un beneficio Premium.
 - [ ] Integración de suscripciones con RevenueCat en sandbox.
 - [ ] Preparación de publicación en Google Play.
 
@@ -48,9 +52,12 @@ Desde la carpeta del repositorio, PowerShell:
 python -m factory doctor
 python -m factory config-check factory.json
 python -m factory generate --config examples/apps/task-planner.json
+python -m factory generate --config examples/apps/meal-planner.json
 ```
 
 `generate` crea `apps/<project_name>` desde `templates/android-compose`. Se niega a sobrescribir una carpeta o escribir fuera del repositorio, y excluye cachés y registros locales. La app generada puede compilarse con `apps/<project_name>/gradlew.bat testDebugUnitTest assembleDebug`.
+
+El piloto actual está en `apps/meal-planner`. Su alcance local y sus decisiones de privacidad están en `apps/meal-planner/README.md`.
 
 ## Stack validado para la Fase 1
 
@@ -67,25 +74,29 @@ python -m factory generate --config examples/apps/task-planner.json
 
 La plantilla fija Android Gradle Plugin 8.13.2, Gradle 8.13, Kotlin 2.3.20, Compose BOM 2025.10.00, Activity Compose 1.11.0 y SDK 36. AGP 8.13 soporta hasta API 36.1; la combinación se verificó con el JDK 21 instalado. Se mantuvo una generación anterior de Compose porque las dependencias más nuevas pedían SDK 37 y AGP 9.1.
 
-## Primeros pasos en Windows
+## Puesta en marcha en Windows
 
-1. Extraer el ZIP directamente en `C:\Users\imano\Documents\Codex`. Se creará la carpeta `android-app-factory`.
-2. Abrir PowerShell en esa carpeta.
-3. Ejecutar el diagnóstico (solo lectura):
+El checkout actual está en `X:\android-app-factory`. Abre esa carpeta en Codex o PowerShell. Para clonar una copia nueva:
+
+```powershell
+git clone https://github.com/iman0lolal/android-app-factory.git
+Set-Location .\android-app-factory
+```
+
+1. Ejecutar el diagnóstico:
 
    ```powershell
-   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
    .\scripts\diagnose-windows.ps1
    ```
 
-4. Revisar `environment-report.txt`.
-5. Inicializar Git local:
+2. Revisar `environment-report.txt`.
+3. Si se descargó como ZIP en vez de clonar, inicializar Git local:
 
    ```powershell
    .\scripts\initialize-repo.ps1
    ```
 
-6. Abrir la carpeta en Codex y pedirle que lea `AGENTS.md`, `docs/PHASE_1_PLAN.md` y `environment-report.txt` antes de modificar nada.
+4. Abrir la carpeta en Codex y pedirle que lea `AGENTS.md`, `docs/PHASE_1_PLAN.md` y `environment-report.txt` antes de modificar nada. La instalación actual usa Android Studio con su JDK 21 integrado y el SDK local; `JAVA_HOME`, `ANDROID_HOME` y `ANDROID_SDK_ROOT` están configurados para el usuario de Windows.
 
 ## Seguridad
 
@@ -106,6 +117,7 @@ Las credenciales de CI se guardarán en GitHub Actions Secrets cuando llegue el 
 - [Arquitectura inicial](docs/ARCHITECTURE.md)
 - [Instrucciones para Codex](AGENTS.md)
 - [Diseño inicial de Researcher](agents/researcher/README.md)
+- [Diseño de monetización sin pagos](docs/MONETIZATION_DESIGN.md)
 - [Primer encargo para Codex](CODEX_FIRST_TASK.md)
 
 ## Nota sobre Google Play

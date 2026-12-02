@@ -4,7 +4,9 @@
 
 **Duración orientativa:** 3–5 sesiones de trabajo, dependiendo del estado real del PC. No es una promesa de calendario.
 
-**Estado a 2026-12-02:** auditoría, base Python, Researcher, generador local y plantilla Android Compose completados; `main` está en un remoto GitHub público. El workflow se ejecuta en push, pull request o manualmente, con acciones oficiales fijadas por SHA y runner Ubuntu estándar gratuito para repositorios públicos. El primer job remoto terminó correctamente con pruebas y build aprobados. No se ha pagado ni activado facturación.
+**Estado a 2026-12-03:** auditoría, base Python, Researcher, generador local, plantilla Android Compose y prototipo local `apps/meal-planner` completados; `main` está en un remoto GitHub público. El workflow se ejecuta en push, pull request o manualmente, con acciones oficiales fijadas por SHA y runner Ubuntu estándar gratuito para repositorios públicos. El job remoto anterior terminó correctamente con pruebas y build aprobados. No se ha pagado ni activado facturación.
+
+La propuesta genérica de entitlements está documentada sin dependencias ni pagos. El piloto de comidas ya existe como prototipo local; probarlo con usuarios y decidir si merece una función Premium quedan pendientes.
 
 ## Alcance
 
@@ -70,6 +72,8 @@ Se define el contrato de entrada/salida, las herramientas permitidas y el format
 - Diseñar paywall con opción de restaurar compras y enlaces legales.
 - Integrar RevenueCat únicamente en sandbox cuando exista una app piloto y las cuentas estén preparadas.
 - Nunca almacenar claves en el repositorio.
+
+La propuesta inicial del contrato común y del paywall vive en `docs/MONETIZATION_DESIGN.md`. El piloto elegido es `apps/meal-planner`; el SDK, los productos y el paywall quedan pendientes de validar el producto y su beneficio Premium.
 
 **Aceptación:** flujo de acceso Premium comprobable en entorno de pruebas; sin transacciones reales durante la Fase 1.
 

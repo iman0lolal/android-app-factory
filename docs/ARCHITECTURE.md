@@ -67,3 +67,7 @@ La especificación detallada y sus ejemplos viven en `agents/researcher/README.m
 ## Generador de proyectos
 
 `factory generate` valida un manifiesto JSON, copia la plantilla Compose, adapta nombre visible, identificador Android y paquete Kotlin, y guarda el resultado dentro del repositorio. La salida debe ser una carpeta nueva: nunca sobrescribe un proyecto existente y no copia cachés ni registros locales. La configuración de muestra es `examples/apps/task-planner.json`.
+
+## Entitlements y suscripciones
+
+El piloto actual es `apps/meal-planner`: mantiene plan y lista de compra en almacenamiento privado local, sin cuenta, red ni SDK de pago. La propuesta de interfaz común sin pagos y sus límites están en `docs/MONETIZATION_DESIGN.md`. No se añade un SDK de compra hasta validar el prototipo y definir un beneficio Premium; cualquier integración futura deberá probarse en sandbox.

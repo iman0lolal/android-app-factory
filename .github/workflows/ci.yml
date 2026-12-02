@@ -47,3 +47,7 @@ jobs:
       - name: Test and build generated Android app
         working-directory: apps/ci-smoke
         run: bash ./gradlew --no-daemon testDebugUnitTest assembleDebug
+
+      - name: Test and build meal planner pilot
+        working-directory: apps/meal-planner
+        run: bash ./gradlew --no-daemon testDebugUnitTest assembleDebug
