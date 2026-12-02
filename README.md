@@ -14,8 +14,8 @@ Fábrica personal para investigar, diseñar, construir, probar y preparar la pub
 - [x] Primer agente didáctico: `Researcher`, ejecutado mediante sesión Codex de ChatGPT.
 - [x] Plantilla Android Kotlin + Jetpack Compose.
 - [x] Prueba unitaria y APK debug compilados localmente.
-- [x] CI remoto preparado con ejecución manual y acciones fijadas por SHA.
-- [ ] Ejecución remota de CI: el límite de Actions está en 0,00 USD y GitHub muestra “Usage blocked”; no se ha lanzado ningún job.
+- [x] CI remoto en push y pull request, con runner público gratuito y acciones fijadas por SHA.
+- [ ] Verificación de CI remoto (primer build automático al subir este cambio).
 - [ ] Integración de suscripciones con RevenueCat en sandbox.
 - [ ] Preparación de publicación en Google Play.
 

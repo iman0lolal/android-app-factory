@@ -4,7 +4,7 @@
 
 **Duración orientativa:** 3–5 sesiones de trabajo, dependiendo del estado real del PC. No es una promesa de calendario.
 
-**Estado a 2026-12-02:** auditoría, base Python, Researcher, generador local y plantilla Android Compose completados; `main` está en el remoto GitHub privado. El workflow remoto es manual y limita sus acciones a acciones oficiales fijadas por SHA. El presupuesto personal de Actions muestra 0,00 USD y “Usage blocked”; no se ha ejecutado ningún job ni realizado pagos.
+**Estado a 2026-12-02:** auditoría, base Python, Researcher, generador local y plantilla Android Compose completados; `main` está en un remoto GitHub público. El workflow se ejecuta en push, pull request o manualmente, con acciones oficiales fijadas por SHA y runner Ubuntu estándar gratuito para repositorios públicos. No se ha pagado ni activado facturación.
 
 ## Alcance
 
@@ -61,7 +61,7 @@ Se define el contrato de entrada/salida, las herramientas permitidas y el format
 - Crear configuración independiente por app.
 - Añadir pruebas básicas.
 
-**Aceptación local:** cumplida: `testDebugUnitTest assembleDebug` terminó correctamente con versiones fijadas. El workflow manual verifica Python, los esquemas de Researcher y el build de la app generada. La ejecución remota queda bloqueada por el presupuesto de 0,00 USD (“Usage blocked”), así que aún no se ha verificado un runner remoto.
+**Aceptación local:** cumplida: `testDebugUnitTest assembleDebug` terminó correctamente con versiones fijadas. El workflow verifica Python, los esquemas de Researcher y el build de la app generada. La primera verificación remota se ejecutará al subir el cambio actual.
 
 ### 6. Preparación de monetización (sin pagos reales)
 
