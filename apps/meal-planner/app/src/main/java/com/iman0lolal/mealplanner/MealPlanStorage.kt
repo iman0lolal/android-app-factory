@@ -8,8 +8,8 @@ class MealPlanStorage(context: Context) {
     private val preferences = context.getSharedPreferences("meal_planner", Context.MODE_PRIVATE)
 
     fun loadPlan(): Map<String, String> {
-        val saved = preferences.getString(PLAN_KEY, null) ?: return sampleMealPlan
-        return runCatching {
+        val saved = preferences.getString(PLAN_KEY, null) ?: return emptyMap()
+        val plan = runCatching {
             val json = JSONObject(saved)
             buildMap {
                 val keys = json.keys()
@@ -19,7 +19,10 @@ class MealPlanStorage(context: Context) {
                     if (recipes.any { it.id == recipeId }) put(key, recipeId)
                 }
             }
-        }.getOrDefault(sampleMealPlan)
+        }.getOrDefault(emptyMap())
+        // Earlier prototypes wrote this exact sample menu on first launch.
+        // Migrate only that untouched demo so the new discovery flow starts clean.
+        return if (plan == sampleMealPlan) emptyMap() else plan
     }
 
     fun savePlan(plan: Map<String, String>) {
@@ -29,6 +32,20 @@ class MealPlanStorage(context: Context) {
         }
         preferences.edit().putString(PLAN_KEY, json.toString()).apply()
     }
+
+    fun loadMenuDays(): Int = preferences.getInt(MENU_DAYS_KEY, DEFAULT_MENU_DAYS).coerceIn(1, weekDays.size)
+
+    fun saveMenuDays(days: Int) {
+        preferences.edit().putInt(MENU_DAYS_KEY, days.coerceIn(1, weekDays.size)).apply()
+    }
+
+    fun loadLikedRecipeIds(): List<String> = loadRecipeIds(LIKED_KEY)
+
+    fun saveLikedRecipeIds(recipeIds: List<String>) = saveRecipeIds(LIKED_KEY, recipeIds)
+
+    fun loadPassedRecipeIds(): List<String> = loadRecipeIds(PASSED_KEY)
+
+    fun savePassedRecipeIds(recipeIds: List<String>) = saveRecipeIds(PASSED_KEY, recipeIds)
 
     fun loadCheckedItems(): Set<String> {
         val saved = preferences.getString(CHECKED_KEY, null) ?: return emptySet()
@@ -46,8 +63,32 @@ class MealPlanStorage(context: Context) {
         preferences.edit().putString(CHECKED_KEY, json.toString()).apply()
     }
 
+    private fun loadRecipeIds(key: String): List<String> {
+        val saved = preferences.getString(key, null) ?: return emptyList()
+        return runCatching {
+            val json = JSONArray(saved)
+            buildList {
+                for (index in 0 until json.length()) {
+                    val id = json.getString(index)
+                    if (recipes.any { it.id == id } && id !in this) add(id)
+                }
+            }
+        }.getOrDefault(emptyList())
+    }
+
+    private fun saveRecipeIds(key: String, recipeIds: List<String>) {
+        val knownIds = recipes.map(Recipe::id).toSet()
+        val json = JSONArray()
+        recipeIds.distinct().filter(knownIds::contains).forEach(json::put)
+        preferences.edit().putString(key, json.toString()).apply()
+    }
+
     private companion object {
         const val PLAN_KEY = "weekly_plan"
         const val CHECKED_KEY = "checked_shopping_items"
+        const val MENU_DAYS_KEY = "menu_days"
+        const val LIKED_KEY = "liked_recipe_ids"
+        const val PASSED_KEY = "passed_recipe_ids"
+        const val DEFAULT_MENU_DAYS = 3
     }
 }

@@ -1,29 +1,29 @@
-# Menú de la Semana
+# Mesa Mía
 
-Prototipo Android para planificar comidas de lunes a domingo en un hogar pequeño y preparar una lista de compra.
+Prototipo Android local para elegir los platos que apetecen y convertirlos en un menú con su receta y lista de compra.
 
-## Qué permite hacer
+## Flujo
 
-- Asignar un plato distinto a comida y cena cada día.
-- Cambiar o vaciar las asignaciones.
-- Sumar ingredientes compartidos de los platos seleccionados.
-- Marcar lo que ya se ha comprado.
-- Conservar el plan y las marcas en el almacenamiento privado de la app.
+1. Elige un menú de 3, 5 o 7 días.
+2. Desliza cada plato a la derecha para guardarlo o a la izquierda para pasarlo. También puedes usar los botones.
+3. La app coloca los platos elegidos en el menú, uno por día.
+4. Abre cada receta para ver ingredientes, cantidades y pasos.
+5. La lista agrupa ingredientes repetidos y permite marcar lo que ya está en la cesta.
 
-La primera apertura carga un menú de ejemplo para que la lista tenga contenido. Las cantidades son orientativas y deben ajustarse al hogar. No ofrece consejos de salud ni recoge información de salud.
+La selección, el menú y las marcas de compra se guardan en el almacenamiento privado de la app. Las fotos están empaquetadas en `app/src/main/res/drawable-nodpi`; no se usa red, cuenta, analítica ni SDK de pagos.
 
-## Privacidad y alcance
+## Catálogo y privacidad
 
-No hay cuentas, permisos de red, analítica, servicios externos ni compras. Los datos se guardan en `SharedPreferences` privadas de Android; las copias de seguridad del sistema están desactivadas para esta app. El catálogo y sus cantidades son datos de demostración, no una recomendación nutricional.
+El catálogo y las cantidades son demostrativos y se calculan para dos raciones por receta. No son consejo nutricional ni se adaptan automáticamente a alergias. La primera apertura no crea un menú de ejemplo: la persona elige los platos.
 
-`SharedPreferences` evita añadir una dependencia para un plan pequeño y local. Si el producto crece y necesita migraciones o consultas, se podrá reevaluar almacenamiento estructurado.
+Las fotos se sirven desde archivos locales para que el flujo funcione sin conexión. Sus autores, licencias y fuentes están en [PHOTO_CREDITS.md](PHOTO_CREDITS.md) y se muestran en el detalle de cada receta.
 
 ## Compilar y probar
 
 Desde esta carpeta, en PowerShell:
 
 ```powershell
-.\gradlew.bat testDebugUnitTest assembleDebug
+.\gradlew.bat testDebugUnitTest assembleDebug lintDebug
 ```
 
 El APK de depuración se genera en `app/build/outputs/apk/debug/app-debug.apk`.
