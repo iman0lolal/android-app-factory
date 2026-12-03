@@ -462,10 +462,18 @@ val sampleMealPlan = mapOf(
 
 fun mealSlotKey(dayIndex: Int, mealType: MealType): String = "${dayIndex}_${mealType.name}"
 
-fun nextRecipe(likedRecipeIds: List<String>, passedRecipeIds: List<String>): Recipe? {
+fun nextRecipe(
+    likedRecipeIds: List<String>,
+    passedRecipeIds: List<String>,
+    recipeOrder: List<String> = recipes.map(Recipe::id),
+): Recipe? {
     val likedIds = likedRecipeIds.toSet()
     val passedIds = passedRecipeIds.toSet()
-    return recipes.firstOrNull { it.id !in likedIds && it.id !in passedIds }
+    val recipeById = recipes.associateBy(Recipe::id)
+    val orderedRecipes = (recipeOrder + recipes.map(Recipe::id))
+        .distinct()
+        .mapNotNull(recipeById::get)
+    return orderedRecipes.firstOrNull { it.id !in likedIds && it.id !in passedIds }
         ?: passedRecipeIds.asSequence()
             .mapNotNull { id -> recipes.firstOrNull { it.id == id } }
             .firstOrNull { it.id !in likedIds }

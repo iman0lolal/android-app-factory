@@ -47,6 +47,27 @@ class MealPlanStorage(context: Context) {
 
     fun savePassedRecipeIds(recipeIds: List<String>) = saveRecipeIds(PASSED_KEY, recipeIds)
 
+    fun loadDeckOrder(): List<String> {
+        val saved = preferences.getString(DECK_ORDER_KEY, null) ?: return emptyList()
+        val order = runCatching {
+            val json = JSONArray(saved)
+            buildList {
+                for (index in 0 until json.length()) {
+                    val id = json.getString(index)
+                    if (recipes.any { it.id == id } && id !in this) add(id)
+                }
+            }
+        }.getOrDefault(emptyList())
+        return order + recipes.map(Recipe::id).filterNot(order::contains)
+    }
+
+    fun saveDeckOrder(recipeIds: List<String>) {
+        val knownIds = recipes.map(Recipe::id).toSet()
+        val json = JSONArray()
+        recipeIds.distinct().filter(knownIds::contains).forEach(json::put)
+        preferences.edit().putString(DECK_ORDER_KEY, json.toString()).apply()
+    }
+
     fun loadCheckedItems(): Set<String> {
         val saved = preferences.getString(CHECKED_KEY, null) ?: return emptySet()
         return runCatching {
@@ -89,6 +110,7 @@ class MealPlanStorage(context: Context) {
         const val MENU_DAYS_KEY = "menu_days"
         const val LIKED_KEY = "liked_recipe_ids"
         const val PASSED_KEY = "passed_recipe_ids"
+        const val DECK_ORDER_KEY = "deck_order_ids"
         const val DEFAULT_MENU_DAYS = 3
     }
 }

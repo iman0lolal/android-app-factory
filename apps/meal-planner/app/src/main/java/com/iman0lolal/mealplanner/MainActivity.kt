@@ -105,6 +105,7 @@ private fun MesaMiaApp() {
     }
     var likedIds by remember(storage) { mutableStateOf(storage.loadLikedRecipeIds()) }
     var passedIds by remember(storage) { mutableStateOf(storage.loadPassedRecipeIds()) }
+    var deckOrderIds by remember(storage) { mutableStateOf(storage.loadDeckOrder()) }
     var selectedRecipeId by remember { mutableStateOf<String?>(null) }
     var screen by remember(storage) {
         mutableStateOf(
@@ -120,14 +121,16 @@ private fun MesaMiaApp() {
     fun startDiscovery() {
         likedIds = emptyList()
         passedIds = emptyList()
+        deckOrderIds = recipes.shuffled().map(Recipe::id)
         storage.saveLikedRecipeIds(likedIds)
         storage.savePassedRecipeIds(passedIds)
+        storage.saveDeckOrder(deckOrderIds)
         screen = AppScreen.SWIPE
     }
 
     fun voteForCurrentRecipe(like: Boolean) {
         if (likedIds.size >= menuDays) return
-        val current = nextRecipe(likedIds, passedIds) ?: return
+        val current = nextRecipe(likedIds, passedIds, deckOrderIds) ?: return
         if (like) {
             likedIds = likedIds + current.id
             storage.saveLikedRecipeIds(likedIds)
@@ -187,7 +190,7 @@ private fun MesaMiaApp() {
                     AppScreen.SWIPE -> DiscoveryScreen(
                         selectedDays = menuDays,
                         likedCount = likedIds.size,
-                        currentRecipe = if (likedIds.size < menuDays) nextRecipe(likedIds, passedIds) else null,
+                        currentRecipe = if (likedIds.size < menuDays) nextRecipe(likedIds, passedIds, deckOrderIds) else null,
                         isLooping = likedIds.size < menuDays &&
                             recipes.none { it.id !in likedIds && it.id !in passedIds },
                         onVote = ::voteForCurrentRecipe,

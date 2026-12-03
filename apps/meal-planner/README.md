@@ -5,7 +5,7 @@ Prototipo Android local para elegir los platos que apetecen y convertirlos en un
 ## Flujo
 
 1. Elige un menú de 3, 5 o 7 días.
-2. Desliza cada plato a la derecha para guardarlo o a la izquierda para pasarlo. También puedes usar los botones.
+2. Los platos aparecen en orden aleatorio en cada nueva selección. Desliza a la derecha para guardarlo o a la izquierda para pasarlo; también puedes usar los botones.
 3. El catálogo incluye 17 platos. Cuando hayas visto todos, vuelven a aparecer los que pasaste —los que ya guardaste no vuelven— hasta completar los días elegidos.
 4. La app coloca los platos elegidos en el menú, uno por día.
 5. Abre cada receta para ver ingredientes, cantidades y pasos.
