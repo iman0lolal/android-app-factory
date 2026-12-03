@@ -126,12 +126,13 @@ private fun MesaMiaApp() {
     }
 
     fun voteForCurrentRecipe(like: Boolean) {
-        val current = recipes.firstOrNull { it.id !in likedIds && it.id !in passedIds } ?: return
+        if (likedIds.size >= menuDays) return
+        val current = nextRecipe(likedIds, passedIds) ?: return
         if (like) {
             likedIds = likedIds + current.id
             storage.saveLikedRecipeIds(likedIds)
         } else {
-            passedIds = passedIds + current.id
+            passedIds = (passedIds - current.id) + current.id
             storage.savePassedRecipeIds(passedIds)
         }
     }
@@ -186,10 +187,11 @@ private fun MesaMiaApp() {
                     AppScreen.SWIPE -> DiscoveryScreen(
                         selectedDays = menuDays,
                         likedCount = likedIds.size,
-                        currentRecipe = recipes.firstOrNull { it.id !in likedIds && it.id !in passedIds },
+                        currentRecipe = if (likedIds.size < menuDays) nextRecipe(likedIds, passedIds) else null,
+                        isLooping = likedIds.size < menuDays &&
+                            recipes.none { it.id !in likedIds && it.id !in passedIds },
                         onVote = ::voteForCurrentRecipe,
                         onCreateMenu = ::createMenu,
-                        onRestart = ::startDiscovery,
                     )
 
                     AppScreen.MENU -> MenuScreen(
@@ -315,9 +317,9 @@ private fun DiscoveryScreen(
     selectedDays: Int,
     likedCount: Int,
     currentRecipe: Recipe?,
+    isLooping: Boolean,
     onVote: (Boolean) -> Unit,
     onCreateMenu: () -> Unit,
-    onRestart: () -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
@@ -330,6 +332,14 @@ private fun DiscoveryScreen(
             Text("Desliza sí → · ← paso", color = MutedInk, style = MaterialTheme.typography.labelMedium)
         }
         CozyProgress(progress = (likedCount.toFloat() / selectedDays).coerceIn(0f, 1f))
+
+        if (isLooping) {
+            Text(
+                "Ya has pasado por todos: vuelven los que descartaste hasta completar tus $selectedDays platos.",
+                color = MutedInk,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
 
         if (currentRecipe != null) {
             SwipeRecipeCard(recipe = currentRecipe, onVote = onVote)
@@ -356,10 +366,14 @@ private fun DiscoveryScreen(
                     modifier = Modifier.fillMaxWidth().padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Text("Ya has visto todos los platos", style = MaterialTheme.typography.titleLarge, color = Ink)
+                    Text(
+                        if (likedCount >= selectedDays) "¡Tu selección está lista!" else "No hay más platos en este catálogo",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = Ink,
+                    )
                     Text(
                         if (likedCount >= selectedDays) "Tu selección está lista para convertirse en menú."
-                        else "Has elegido $likedCount; necesitas $selectedDays para completar el menú. Prueba otra vez y vuelve a descubrirlos.",
+                        else "Has elegido $likedCount de $selectedDays. Añade más platos al catálogo para poder continuar.",
                         color = MutedInk,
                     )
                 }
@@ -372,10 +386,6 @@ private fun DiscoveryScreen(
                 modifier = Modifier.fillMaxWidth().height(54.dp),
                 shape = RoundedCornerShape(18.dp),
             ) { Text("Montar mi menú  ✨", fontSize = 16.sp) }
-        } else if (currentRecipe == null) {
-            OutlinedButton(onClick = onRestart, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
-                Text("Volver a elegir")
-            }
         }
     }
 }

@@ -253,6 +253,203 @@ val recipes = listOf(
             "Aliña con aceite de oliva, sal y pimienta al momento de servir.",
         ),
     ),
+    Recipe(
+        id = "seafood-paella",
+        name = "Paella de marisco",
+        description = "Arroz sabroso con marisco, limón y el aroma del azafrán.",
+        cookMinutes = 45,
+        servings = 2,
+        imageRes = R.drawable.paella,
+        photoCredit = "Cragboom · dominio público",
+        photoSourceUrl = "https://commons.wikimedia.org/wiki/File:Spanish_paella.jpg",
+        photoLicense = "https://commons.wikimedia.org/wiki/File:Spanish_paella.jpg#Licensing",
+        ingredients = listOf(
+            Ingredient("Arroz", 180.0, "g"),
+            Ingredient("Mejillones", 200.0, "g"),
+            Ingredient("Gambas", 150.0, "g"),
+            Ingredient("Caldo de pescado", 550.0, "ml"),
+            Ingredient("Pimiento rojo", 1.0, "ud."),
+            Ingredient("Tomate triturado", 150.0, "g"),
+            Ingredient("Ajo", 2.0, "dientes"),
+            Ingredient("Azafrán", 1.0, "pizca"),
+        ),
+        steps = listOf(
+            "Limpia los mejillones y corta el pimiento en tiras.",
+            "Sofríe el pimiento y el ajo picado. Añade el tomate y cocina unos minutos.",
+            "Incorpora el arroz y el azafrán; vierte el caldo caliente.",
+            "Añade el marisco y cocina a fuego medio hasta que el arroz esté tierno y haya absorbido el caldo.",
+        ),
+    ),
+    Recipe(
+        id = "lasagna",
+        name = "Lasaña casera",
+        description = "Capas de pasta, tomate y queso para una comida de domingo.",
+        cookMinutes = 55,
+        servings = 2,
+        imageRes = R.drawable.lasana,
+        photoCredit = "Jon Sullivan · dominio público",
+        photoSourceUrl = "https://commons.wikimedia.org/wiki/File:Lasagna_food.jpg",
+        photoLicense = "https://commons.wikimedia.org/wiki/File:Lasagna_food.jpg#Licensing",
+        ingredients = listOf(
+            Ingredient("Placas de lasaña", 6.0, "ud."),
+            Ingredient("Carne picada", 250.0, "g"),
+            Ingredient("Tomate triturado", 300.0, "g"),
+            Ingredient("Cebolla", 1.0, "ud."),
+            Ingredient("Bechamel", 250.0, "ml"),
+            Ingredient("Queso rallado", 80.0, "g"),
+        ),
+        steps = listOf(
+            "Pica la cebolla y sofríela. Añade la carne y cocina hasta que pierda el color rosado.",
+            "Agrega el tomate y deja que la salsa espese a fuego suave.",
+            "Alterna en una fuente capas de pasta, salsa y bechamel; termina con queso.",
+            "Hornea a 190 °C hasta que la superficie esté dorada y deja reposar antes de cortar.",
+        ),
+    ),
+    Recipe(
+        id = "bean-tacos",
+        name = "Tacos de frijoles y aguacate",
+        description = "Tortillas calentitas con frijoles suaves, aguacate y lima.",
+        cookMinutes = 25,
+        servings = 2,
+        imageRes = R.drawable.tacos,
+        photoCredit = "Geoff Peters · CC BY 2.0",
+        photoSourceUrl = "https://commons.wikimedia.org/wiki/File:Raw_food_tacos.jpg",
+        photoLicense = "https://creativecommons.org/licenses/by/2.0/",
+        ingredients = listOf(
+            Ingredient("Tortillas de maíz", 6.0, "ud."),
+            Ingredient("Frijoles negros cocidos", 240.0, "g"),
+            Ingredient("Aguacate", 1.0, "ud."),
+            Ingredient("Tomate", 1.0, "ud."),
+            Ingredient("Lima", 1.0, "ud."),
+            Ingredient("Yogur natural", 80.0, "g"),
+        ),
+        steps = listOf(
+            "Calienta los frijoles en una sartén con comino, pimentón y una pizca de sal.",
+            "Machaca el aguacate con unas gotas de lima y una pizca de sal.",
+            "Calienta las tortillas y reparte los frijoles, el tomate picado y el aguacate.",
+            "Termina con yogur y un poco más de lima.",
+        ),
+    ),
+    Recipe(
+        id = "quinoa-peppers",
+        name = "Pimientos rellenos de quinoa",
+        description = "Pimientos al horno con quinoa, tomate y queso desmenuzado.",
+        cookMinutes = 40,
+        servings = 2,
+        imageRes = R.drawable.pimientos_rellenos,
+        photoCredit = "MartinThoma · CC0 1.0",
+        photoSourceUrl = "https://commons.wikimedia.org/wiki/File:Filled-pepper.jpg",
+        photoLicense = "https://creativecommons.org/publicdomain/zero/1.0/",
+        ingredients = listOf(
+            Ingredient("Pimientos", 2.0, "ud."),
+            Ingredient("Quinoa", 120.0, "g"),
+            Ingredient("Tomate", 2.0, "ud."),
+            Ingredient("Queso feta", 80.0, "g"),
+            Ingredient("Cebolla", 1.0, "ud."),
+        ),
+        steps = listOf(
+            "Cuece la quinoa y calienta el horno a 190 °C.",
+            "Corta los pimientos por la mitad y quita las semillas.",
+            "Mezcla la quinoa con tomate y cebolla picados y queso feta desmenuzado.",
+            "Rellena los pimientos y hornéalos hasta que estén tiernos.",
+        ),
+    ),
+    Recipe(
+        id = "baked-salmon",
+        name = "Salmón al horno con patata",
+        description = "Una bandeja sencilla de salmón, patata y limón.",
+        cookMinutes = 35,
+        servings = 2,
+        imageRes = R.drawable.salmon,
+        photoCredit = "Donna Alvita · CC BY-SA 4.0",
+        photoSourceUrl = "https://commons.wikimedia.org/wiki/File:Fish_Salmon_for_dinner.jpg",
+        photoLicense = "https://creativecommons.org/licenses/by-sa/4.0/",
+        ingredients = listOf(
+            Ingredient("Salmón", 2.0, "lomos"),
+            Ingredient("Patata", 2.0, "ud."),
+            Ingredient("Limón", 1.0, "ud."),
+            Ingredient("Eneldo", 1.0, "cucharadita"),
+        ),
+        steps = listOf(
+            "Calienta el horno a 200 °C y corta las patatas en rodajas finas.",
+            "Pon las patatas en una fuente con aceite y hornéalas 15 minutos.",
+            "Añade el salmón con limón y eneldo; hornea hasta que esté hecho y jugoso.",
+        ),
+    ),
+    Recipe(
+        id = "spinach-quiche",
+        name = "Quiche de espinacas",
+        description = "Tarta salada dorada con espinacas y queso, rica también al día siguiente.",
+        cookMinutes = 50,
+        servings = 2,
+        imageRes = R.drawable.quiche_espinacas,
+        photoCredit = "Andy Li · CC0 1.0",
+        photoSourceUrl = "https://commons.wikimedia.org/wiki/File:Spinach_Quiche_-_Julien_Plumart_2025-10-14.jpg",
+        photoLicense = "https://creativecommons.org/publicdomain/zero/1.0/",
+        ingredients = listOf(
+            Ingredient("Masa quebrada", 1.0, "ud."),
+            Ingredient("Espinacas", 120.0, "g"),
+            Ingredient("Huevos", 3.0, "ud."),
+            Ingredient("Nata", 150.0, "ml"),
+            Ingredient("Queso rallado", 80.0, "g"),
+        ),
+        steps = listOf(
+            "Coloca la masa en un molde y pínchala con un tenedor.",
+            "Saltea las espinacas hasta que pierdan volumen y repártelas sobre la masa.",
+            "Bate los huevos con la nata y el queso; viértelos en el molde.",
+            "Hornea a 180 °C hasta que el centro cuaje y la superficie quede dorada.",
+        ),
+    ),
+    Recipe(
+        id = "meatballs",
+        name = "Albóndigas con tomate",
+        description = "Albóndigas tiernas en salsa de tomate para mojar pan.",
+        cookMinutes = 45,
+        servings = 2,
+        imageRes = R.drawable.albondigas,
+        photoCredit = "Juan Emilio Prades Bel · CC BY 4.0",
+        photoSourceUrl = "https://commons.wikimedia.org/wiki/File:Meatballs_with_tomato_sauce_(Spain).jpg",
+        photoLicense = "https://creativecommons.org/licenses/by/4.0/",
+        ingredients = listOf(
+            Ingredient("Carne picada", 300.0, "g"),
+            Ingredient("Huevo", 1.0, "ud."),
+            Ingredient("Pan rallado", 30.0, "g"),
+            Ingredient("Tomate triturado", 400.0, "g"),
+            Ingredient("Cebolla", 1.0, "ud."),
+            Ingredient("Ajo", 1.0, "diente"),
+        ),
+        steps = listOf(
+            "Mezcla la carne con el huevo, el pan rallado y una pizca de sal; forma bolas pequeñas.",
+            "Dora las albóndigas por todos lados y resérvalas.",
+            "Sofríe la cebolla y el ajo; añade el tomate y cocina 10 minutos.",
+            "Devuelve las albóndigas a la salsa y guisa a fuego suave hasta que estén hechas.",
+        ),
+    ),
+    Recipe(
+        id = "minestrone",
+        name = "Minestrone de verduras",
+        description = "Sopa italiana de alubias, verduras y pasta para las noches frescas.",
+        cookMinutes = 40,
+        servings = 2,
+        imageRes = R.drawable.minestrone,
+        photoCredit = "HaJunkiyada · CC BY-SA 4.0",
+        photoSourceUrl = "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Homemade_minestrone_soup.jpg",
+        photoLicense = "https://creativecommons.org/licenses/by-sa/4.0/",
+        ingredients = listOf(
+            Ingredient("Alubias blancas cocidas", 240.0, "g"),
+            Ingredient("Pasta corta", 100.0, "g"),
+            Ingredient("Zanahoria", 1.0, "ud."),
+            Ingredient("Apio", 1.0, "rama"),
+            Ingredient("Tomate triturado", 200.0, "g"),
+            Ingredient("Caldo de verduras", 700.0, "ml"),
+        ),
+        steps = listOf(
+            "Corta la zanahoria y el apio en dados pequeños.",
+            "Sofríelos unos minutos y añade el tomate y el caldo.",
+            "Cuando hierva, incorpora la pasta y cuece el tiempo indicado en el paquete.",
+            "Añade las alubias al final y calienta unos minutos más antes de servir.",
+        ),
+    ),
 )
 
 val sampleMealPlan = mapOf(
@@ -264,6 +461,15 @@ val sampleMealPlan = mapOf(
 )
 
 fun mealSlotKey(dayIndex: Int, mealType: MealType): String = "${dayIndex}_${mealType.name}"
+
+fun nextRecipe(likedRecipeIds: List<String>, passedRecipeIds: List<String>): Recipe? {
+    val likedIds = likedRecipeIds.toSet()
+    val passedIds = passedRecipeIds.toSet()
+    return recipes.firstOrNull { it.id !in likedIds && it.id !in passedIds }
+        ?: passedRecipeIds.asSequence()
+            .mapNotNull { id -> recipes.firstOrNull { it.id == id } }
+            .firstOrNull { it.id !in likedIds }
+}
 
 fun buildMenuPlan(likedRecipeIds: List<String>, days: Int): Map<String, String> {
     if (days !in 1..weekDays.size) return emptyMap()

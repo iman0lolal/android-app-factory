@@ -6,9 +6,10 @@ Prototipo Android local para elegir los platos que apetecen y convertirlos en un
 
 1. Elige un menú de 3, 5 o 7 días.
 2. Desliza cada plato a la derecha para guardarlo o a la izquierda para pasarlo. También puedes usar los botones.
-3. La app coloca los platos elegidos en el menú, uno por día.
-4. Abre cada receta para ver ingredientes, cantidades y pasos.
-5. La lista agrupa ingredientes repetidos y permite marcar lo que ya está en la cesta.
+3. El catálogo incluye 17 platos. Cuando hayas visto todos, vuelven a aparecer los que pasaste —los que ya guardaste no vuelven— hasta completar los días elegidos.
+4. La app coloca los platos elegidos en el menú, uno por día.
+5. Abre cada receta para ver ingredientes, cantidades y pasos.
+6. La lista agrupa ingredientes repetidos y permite marcar lo que ya está en la cesta.
 
 La selección, el menú y las marcas de compra se guardan en el almacenamiento privado de la app. Las fotos están empaquetadas en `app/src/main/res/drawable-nodpi`; no se usa red, cuenta, analítica ni SDK de pagos.
 
